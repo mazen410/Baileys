@@ -1,712 +1,379 @@
-# ELSORY BAILEYS
-
 <p align="center">
-  <img src="https://d.top4top.io/p_3891zdxjb1.jpg" width="250"/>
+  <img src="https://raw.githubusercontent.com/XazepysK/wbails-v2/master/Media/logo.png" alt="wbails-v2 WhatsApp Web API logo" width="300" />
 </p>
 
-<h1 align="center">WhatsApp Baileys</h1>
+<h1 align="center">wbails-v2 - WhatsApp Web API and Automation Library</h1>
 
 <p align="center">
-  Open-source library for building fast, stable WhatsApp automation and integrations over WebSocket — no browser required.
+  A customized TypeScript WebSocket client for the WhatsApp Web protocol, WhatsApp bots, messaging automation, media, groups, communities, business catalogs, GraphQL, and interactive native-flow messages.
+  <br />
+  Modified and maintained by <b>ZanLugner</b> (<a href="https://github.com/xazepysk">@xazepysk</a>).
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/license-MIT-blue" />
-  <img src="https://img.shields.io/badge/multi--device-supported-success" />
+  <a href="https://github.com/xazepysk"><img src="https://img.shields.io/badge/GitHub-xazepysk-181717?style=for-the-badge&logo=github" alt="GitHub Profile" /></a>
+  <a href="https://t.me/ZanLugner"><img src="https://img.shields.io/badge/Telegram-@ZanLugner-229ED9?style=for-the-badge&logo=telegram" alt="Telegram Profile" /></a>
+  <a href="https://github.com/XazepysK/wbails-v2"><img src="https://img.shields.io/badge/GitHub_Package-@xazepysk/wbails-2088FF?style=for-the-badge&logo=github" alt="GitHub Package" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="License" /></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node-%3E=20.0.0-339933?style=for-the-badge&logo=node.js" alt="Node Version" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" /></a>
 </p>
-
-> [!NOTE]
-> `"@whiskeysockets/baileys": "github:mazen410/Baileys"` is an unofficial WhatsApp Web API library. Not affiliated, not authorized, not maintained, not sponsored, and not endorsed by WhatsApp or Meta.
->
-> Use Baileys responsibly, and comply with the WhatsApp Terms of Service and applicable laws.
 
 ---
 
-# Table of Contents
+## About This Fork
 
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Import](#import)
-- [Quick Start](#quick-start)
-  - [With QR Code](#with-qr-code)
-  - [With Pairing Code](#with-pairing-code)
-- [Sending Message](#sending-message)
-  - [Generic Send / Relay](#generic-send--relay)
-  - [sendPrivateRelay](#sendprivaterelay)
-  - [Simple Senders](#simple-senders)
-  - [Ban Checker](#ban-checker)
-  - [Send Message with Participant](#sending-message-with-participant)
-  - [Send Rich](#send-rich)
-  - [Edit Rich](#edit-rich)
-  - [Send Html](#send-html)
-- [Message Builder](#message-builder)
-  - [Import](#import-1)
-  - [Example](#example)
-- [Button](#button)
-  - [Quick Reply + URL + Copy](#quick-reply--url--copy)
-- [ButtonV2](#buttonv2)
-- [Carousel](#carousel)
-- [Why Choose WhatsApp Baileys?](#why-choose-whatsapp-baileys)
-- [Contributors](#contributors)
-- [Contact & Support](#contact--support)
+**wbails-v2** is a TypeScript and Node.js WhatsApp Web API library for building WhatsApp bots, customer-support tools, messaging integrations, media workflows, group automation, and business communication systems without Selenium or Chromium. It communicates directly with WhatsApp Web over WebSocket and includes typed APIs for messages, authentication, Signal sessions, groups, communities, business catalogs, privacy, GraphQL, MEX, and interactive native-flow messages.
+
+wbails-v2 is a customized distribution of Baileys maintained by **ZanLugner**. It is built for advanced WhatsApp automation, enhanced protocol compliance, native Rust acceleration, and full WhatsApp username features.
+
+- GitHub Profile: [https://github.com/xazepysk](https://github.com/xazepysk)
+- Telegram Contact: [https://t.me/ZanLugner](https://t.me/ZanLugner)
+- Source Repository: [https://github.com/XazepysK/wbails-v2](https://github.com/XazepysK/wbails-v2)
 
 ---
 
-# Requirements
+## Search Topics and Supported APIs
 
-- Node.js **>= 20**
-- Optional peer dependencies depending on the features you use:
-  - `sharp` or `jimp` for image processing
-  - `link-preview-js` for link previews
-  - `audio-decode` for audio waveform handling
-  - `fluent-ffmpeg` for frame preview video, MessageBuilder Toolkit.getMp4Preview
+This repository covers the following developer topics and API use cases:
+
+- WhatsApp Web API client for Node.js and TypeScript
+- WhatsApp bot development and automation
+- WhatsApp WebSocket protocol implementation
+- QR code and pairing-code authentication
+- WhatsApp text, media, document, sticker, poll, reaction, and location messages
+- WhatsApp buttons, lists, native-flow, and interactive messages
+- WhatsApp groups, communities, newsletters, and broadcast features
+- WhatsApp business profile, product catalog, collections, and commerce tools
+- WhatsApp privacy, blocklist, presence, and disappearing-message settings
+- WhatsApp GraphQL, MEX GraphQL-over-WebSocket, and business APIs
+- Signal Protocol sessions, multi-device authentication, LID mapping, and libsignal
+- In-memory, JSON, SQLite, and multi-file authentication stores
+
+## What is New in wbails-v2
+
+| Feature                         | Category     | Description                                                                                                                           |
+| ------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Username Protocol (MEX + USync) | Core Feature | Full support for WhatsApp username queries: availability checks, claims, PIN security, contact lookups, and username recommendations. |
+| Community Management APIs       | Communities  | Manage WhatsApp Communities, subgroup hierarchies, member approval requests, participant roles, and invite links.                     |
+| Discrete Message Routing        | Messaging    | Added isSecret and isProtected routing flags to MessageRelayOptions to control fan-out and protect recipient device paths.            |
+| Message Simulation Engine       | Testing      | Built-in sendFakeMessage method on socket to simulate incoming/outgoing message upsert events without wire delays.                    |
+| Interactive Flow Nodes          | WABinary     | Enhanced button arguments and node filters for native flows, catalog previews, location requests, and business bots.                  |
+| Native Rust Cryptography        | Performance  | Accelerated MD5 and HKDF operations powered by whatsapp-rust-bridge.                                                                  |
+| Custom libsignal Integration    | Security     | Backed by an updated libsignal-node fork with LID-to-PN mapping support and full ambient type declarations.                           |
+| Optimized Reconnection Sync     | Resilience   | Reconnects bypass the 20-second history sync wait when prior sync state exists (accountSyncCounter > 0).                              |
+| Modern ESM and Yarn Berry       | Tooling      | Packaged with Yarn 4 Berry, strict TypeScript definitions, Prettier formatting, and GitHub Packages support.                          |
 
 ---
 
-# Installation
+## Installation
 
-```bash
-npm install @whiskeysockets/baileys
+### Option 1: Install from GitHub Packages
+
+Create or update your `.npmrc` file:
+
+```ini
+@xazepysk:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-Add it to your `package.json`:
+Then install with your package manager:
 
-```json
-{
-  "dependencies": {
-    "@whiskeysockets/baileys": "github:mazen410/Baileys"
-  }
+```bash
+npm install @xazepysk/wbails
+```
+
+```bash
+yarn add @xazepysk/wbails
+```
+
+```bash
+pnpm add @xazepysk/wbails
+```
+
+### Option 2: Install directly from GitHub
+
+```bash
+npm install github:XazepysK/wbails-v2
+```
+
+```bash
+yarn add github:XazepysK/wbails-v2
+```
+
+---
+
+## Quick Start
+
+```typescript
+import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@xazepysk/wbails'
+import { Boom } from '@hapi/boom'
+
+const startSock = async () => {
+	const { state, saveCreds } = await useMultiFileAuthState('baileys_auth_info')
+
+	const sock = makeWASocket({
+		auth: state,
+		printQRInTerminal: true
+	})
+
+	sock.ev.on('creds.update', saveCreds)
+
+	sock.ev.on('connection.update', update => {
+		const { connection, lastDisconnect } = update
+
+		if (connection === 'close') {
+			const shouldReconnect = (lastDisconnect?.error as Boom)?.output?.statusCode !== DisconnectReason.loggedOut
+			if (shouldReconnect) {
+				startSock()
+			}
+		} else if (connection === 'open') {
+			console.log('Connected to WhatsApp successfully!')
+		}
+	})
+
+	sock.ev.on('messages.upsert', async ({ messages, type }) => {
+		if (type === 'notify') {
+			for (const msg of messages) {
+				if (!msg.key.fromMe && msg.key.remoteJid) {
+					console.log('Received message from:', msg.key.remoteJid)
+				}
+			}
+		}
+	})
+
+	return sock
+}
+
+startSock()
+```
+
+---
+
+## WhatsApp Username API
+
+All username methods are available directly on the socket instance returned by `makeWASocket`:
+
+| Method                       | Parameters                                                           | Return Type                       | Description                                                                          |
+| ---------------------------- | -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------ |
+| `checkUsername`              | `username: string, includeSuggestions?: boolean, sessionId?: string` | `Promise<UsernameCheckResult>`    | Checks whether a username is available on WhatsApp and returns suggestions if taken. |
+| `setUsername`                | `username: string, options?: SetUsernameOptions`                     | `Promise<any>`                    | Claims and registers a username for the authenticated account, with optional PIN.    |
+| `checkAndSetUsername`        | `username: string, includeSuggestions?: boolean`                     | `Promise<any>`                    | Validates availability first, then automatically sets the username if free.          |
+| `deleteUsername`             | None                                                                 | `Promise<any>`                    | Removes the username currently associated with the authenticated account.            |
+| `getMyUsername`              | None                                                                 | `Promise<string \| null>`         | Retrieves the current registered username of the connected account.                  |
+| `setUsernamePin`             | `pin?: string \| null`                                               | `Promise<any>`                    | Sets or updates the security PIN for the account username.                           |
+| `findUserByUsername`         | `username: string, pin?: string`                                     | `Promise<FindUserResult \| null>` | Resolves a WhatsApp user JID and contact state from their username.                  |
+| `fetchContactUsernames`      | `...jids: string[]`                                                  | `Promise<any[]>`                  | Queries username records for a list of contact JIDs via USync.                       |
+| `checkUsernameMulti`         | `usernames: string[]`                                                | `Promise<any>`                    | Batch checks availability across multiple usernames in a single request.             |
+| `getUsernameRecommendations` | `source?: string`                                                    | `Promise<any>`                    | Requests server-recommended usernames for the current account profile.               |
+
+### Username Example
+
+```typescript
+const result = await sock.checkUsername('mycustomname')
+if (result.available) {
+	await sock.setUsername('mycustomname')
+	console.log('Username successfully registered!')
+} else {
+	console.log('Username taken. Suggestions:', result.suggestions)
+}
+
+const target = await sock.findUserByUsername('alice')
+if (target) {
+	await sock.sendMessage(target.jid, { text: 'Hello Alice!' })
 }
 ```
 
 ---
 
-# Import
+## Community Management API
 
-```javascript
-const {
-  default: makeWASocket,
-  // Other Options
-} = require('@whiskeysockets/baileys');
+| Method                               | Parameters                                                           | Description                                                            |
+| ------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `communityCreate`                    | `subject: string, body?: string`                                     | Creates a new WhatsApp Community.                                      |
+| `communityMetadata`                  | `jid: string`                                                        | Fetches metadata, description, and settings for a Community.           |
+| `communityFetchAllParticipating`     | None                                                                 | Lists all Communities the authenticated user is currently a member of. |
+| `communityFetchLinkedGroups`         | `jid: string`                                                        | Retrieves all linked announcement and sub-groups within a Community.   |
+| `communityLinkGroup`                 | `communityJid: string, groupJids: string[]`                          | Links existing groups into a Community.                                |
+| `communityUnlinkGroup`               | `communityJid: string, groupJid: string`                             | Unlinks a group from a Community.                                      |
+| `communityRequestParticipantsList`   | `jid: string`                                                        | Retrieves pending membership requests for a Community.                 |
+| `communityRequestParticipantsUpdate` | `jid: string, participants: string[], action: 'approve' \| 'reject'` | Approves or rejects membership requests.                               |
+| `communityParticipantsUpdate`        | `jid: string, participants: string[], action: ParticipantAction`     | Adds, removes, promotes, or demotes Community members.                 |
+| `communityUpdateDescription`         | `jid: string, description?: string`                                  | Updates the description of a Community.                                |
+| `communityUpdateSubject`             | `jid: string, subject: string`                                       | Updates the title of a Community.                                      |
+
+---
+
+## Core Messaging Features
+
+| Feature                 | Method                                                    | Supported Content                                |
+| ----------------------- | --------------------------------------------------------- | ------------------------------------------------ |
+| Text and Mentions       | `sock.sendMessage(jid, { text, mentions })`               | Extended text, URLs, contextInfo, quoted         |
+| Media Messages          | `sock.sendMessage(jid, { image, caption })`               | Images, videos, audio, documents, stickers       |
+| Buttons and Native Flow | `sock.sendMessage(jid, { ... })`                          | Native flows, interactive buttons, product lists |
+| Disappearing Messages   | `sock.sendMessage(jid, content, { ephemeralExpiration })` | Timed messages (24 hours, 7 days, 90 days)       |
+| Message Simulation      | `sock.sendFakeMessage(jid, content, opts)`                | Event pipeline testing and upsert simulation     |
+| Reaction                | `sock.sendMessage(jid, { react: { text, key } })`         | Emoji reactions to existing messages             |
+
+---
+
+## Complete Socket API Reference
+
+Every method below is available on the socket returned by `makeWASocket`, unless marked as a package helper. All methods return a Promise unless stated otherwise. Types are exported from the package and can be imported directly.
+
+### Connection, Authentication, and Transport
+
+| Methods |
+| --- |
+| `query`, `waitForMessage`, `waitForSocketOpen`, `sendRawMessage`, `sendNode`, `logout`, `end`, `registerSocketEndHandler`, `requestPairingCode`, `waitForConnectionUpdate` |
+| `onWhatsApp`, `uploadPreKeys`, `uploadPreKeysToServerIfRequired`, `digestKeyBundle`, `rotateSignedPreKey`, `sendUnifiedSession`, `sendWAMBuffer` |
+| `executeUSyncQuery`, `fetchAccountReachoutTimelock`, `fetchNewChatMessageCap`, `createCallLink`, `getBotListV2` |
+
+Common socket properties are `ev`, `user`, `authState`, `signalRepository`, `ws`, and `serverProps`.
+
+### Messages, Receipts, and Media
+
+| Methods |
+| --- |
+| `sendMessage`, `sendFakeMessage`, `sendMessagemembers`, `sendRichMessage`, `relayMessage`, `sendReceipt`, `sendReceipts`, `readMessages`, `sendMessageAck` |
+| `sendRetryRequest`, `rejectCall`, `fetchMessageHistory`, `requestPlaceholderResend`, `updateMediaMessage` |
+| `sendPeerDataOperationMessage`, `updateMemberLabel`, `refreshMediaConn`, `getMediaHost`, `waUploadToServer` |
+| `issuePrivacyTokens`, `assertSessions`, `createParticipantNodes`, `getUSyncDevices` |
+
+`sendFakeMessage(jid, content, { pn, lid })` emits a realistic `messages.upsert` event with generated message ID, timestamp, participant metadata, push name, and LID addressing metadata.
+
+Supported `sendMessage` content includes text, mentions, replies, images, videos, audio, documents, stickers, polls, reactions, locations, contacts, buttons, templates, lists, native-flow interactive buttons, carousels, Bloks widgets, sticker packs, and disappearing-message options.
+
+### Groups
+
+| Methods |
+| --- |
+| `groupMetadata`, `groupCreate`, `groupLeave`, `groupUpdateSubject`, `groupUpdateDescription`, `groupParticipantsUpdate` |
+| `groupRequestParticipantsList`, `groupRequestParticipantsUpdate`, `groupInviteCode`, `groupRevokeInvite`, `groupAcceptInvite` |
+| `groupRevokeInviteV4`, `groupAcceptInviteV4`, `groupGetInviteInfo`, `groupToggleEphemeral`, `groupSettingUpdate` |
+| `groupMemberAddMode`, `groupJoinApprovalMode`, `groupFetchAllParticipating` |
+
+### Communities
+
+| Methods |
+| --- |
+| `communityCreate`, `communityMetadata`, `communityLeave`, `communityCreateGroup`, `communityFetchAllParticipating`, `communityFetchLinkedGroups` |
+| `communityLinkGroup`, `communityUnlinkGroup`, `communityInviteCode`, `communityRevokeInvite`, `communityAcceptInvite` |
+| `communityRevokeInviteV4`, `communityAcceptInviteV4`, `communityGetInviteInfo`, `communityRequestParticipantsList`, `communityRequestParticipantsUpdate` |
+| `communityParticipantsUpdate`, `communityUpdateDescription`, `communityUpdateSubject`, `communityToggleEphemeral`, `communitySettingUpdate` |
+| `communityMemberAddMode`, `communityJoinApprovalMode` |
+
+### AI Groups
+
+`aiGroupMetadata`, `aiGroupCreate`, `aiGroupAddBot`, `aiGroupLeave`, `aiGroupParticipantsUpdate`, `aiGroupUpdateSubject`, `aiGroupInviteCode`, `aiGroupRevokeInvite`, `aiGroupAcceptInvite`, `aiGroupSettingUpdate`, `aiGroupToggleEphemeral`
+
+### Profile, Presence, Contacts, and Chats
+
+| Methods |
+| --- |
+| `sendPresenceUpdate`, `presenceSubscribe`, `profilePictureUrl`, `updateProfilePicture`, `removeProfilePicture`, `updateProfileStatus`, `updateProfileName`, `getBusinessProfile` |
+| `fetchStatus`, `fetchDisappearingDuration`, `fetchBlocklist`, `updateBlockStatus`, `blockContact`, `unblockContact` |
+| `chatModify`, `addOrEditContact`, `removeContact`, `addLabel`, `addChatLabel`, `removeChatLabel`, `addMessageLabel`, `removeMessageLabel` |
+| `star`, `addOrEditQuickReply`, `removeQuickReply`, `resyncAppState`, `cleanDirtyBits` |
+
+### Privacy Settings
+
+| Methods |
+| --- |
+| `fetchPrivacySettings`, `setPrivacySetting`, `setCallAddPrivacy`, `setLastSeenPrivacy`, `setOnlinePrivacy`, `setProfilePicturePrivacy` |
+| `setStatusPrivacy`, `setReadReceiptsPrivacy`, `setGroupsAddPrivacy`, `updateDisableLinkPreviewsPrivacy`, `updateCallPrivacy`, `updateMessagesPrivacy` |
+| `updateLastSeenPrivacy`, `updateOnlinePrivacy`, `updateProfilePicturePrivacy`, `updateStatusPrivacy`, `updateReadReceiptsPrivacy`, `updateGroupsAddPrivacy`, `updateDefaultDisappearingMode` |
+
+### Newsletters
+
+`newsletterCreate`, `newsletterUpdate`, `newsletterSubscribers`, `newsletterMetadata`, `newsletterFollow`, `newsletterUnfollow`, `newsletterMute`, `newsletterUnmute`, `newsletterUpdateName`, `newsletterUpdateDescription`, `newsletterUpdatePicture`, `newsletterRemovePicture`, `newsletterReactMessage`, `newsletterFetchMessages`, `subscribeNewsletterUpdates`, `newsletterAdminCount`, `newsletterChangeOwner`, `newsletterDemote`, `newsletterDelete`
+
+### Business and Commerce
+
+`getOrderDetails`, `getCatalog`, `getCollections`, `productCreate`, `productDelete`, `productUpdate`, `updateBussinesProfile`, `updateCoverPhoto`, `removeCoverPhoto`
+
+### GraphQL and MEX
+
+Package helpers exported from the main entry point:
+
+- `executeWWWGraphQL`
+- `executeFacebookGraphQL`
+- `executeWamoGraphQL`
+- `executeWMexQuery`
+
+`executeWMexQuery` is also available as a socket method. The package additionally exports the GraphQL and MEX types and constants used by these helpers.
+
+### Interoperability
+
+| Methods |
+| --- |
+| `fetchIntegrators`, `acceptInteropTOS`, `optInIntegrators`, `optOutIntegrators`, `resolveInteropUsers`, `resolveInteropUser` |
+| `getReachabilitySettings`, `setReachabilitySettings`, `blockInteropUser`, `unblockInteropUser`, `reportInteropSpam`, `trustInteropContact` |
+| `initInterop`, `createInteropGroup`, `leaveInteropGroup`, `addParticipantsToInteropGroup`, `queryInteropGroupInfo` |
+| `queryInteropPrivacySettings`, `updateInteropPrivacySetting`, `updateInteropPrivacySettingWithContactList`, `getInteropGroupAddPrivacy` |
+
+The socket also exposes `INTEGRATOR_BIRDYCHAT`, `INTEGRATOR_HAIKET`, and `INTEROP_MEX_QUERY_IDS`.
+
+### Registration, Password, Passkeys, and Account Recovery
+
+| Methods |
+| --- |
+| `hasPassword`, `setPassword`, `checkPassword`, `deletePassword`, `passkeyExists`, `passkeyListExists`, `passkeyRequestChallenge`, `passkeyVerifyChallenge`, `passkeyDelete` |
+| `regPasskeyStart`, `regPasskeyFinish`, `regPasskeyEnable`, `regPasskeyDisable`, `regPasskeyClear`, `regPasskeyUpdateEncryptionStatus` |
+| `getRegistrationUpsells`, `getDynamicRegistrationUpsells`, `registrationUpsellShown`, `registrationDynamicUpsellShown`, `regAccountTransferVerifyToken` |
+| `userCountryCodeGet`, `suggestedContactsV2`, `ageCollection`, `getAgeExperience`, `setAgeExperience`, `submitAge` |
+| `getImagineMeOnboarded`, `deleteImagineMeOnboarding`, `fetchUserNoticesById`, `createEnforcementAppeal`, `getWaMeLink` |
+
+The socket exposes the `REGISTRATION_MEX_IDS` constant.
+
+### Managed Accounts, Payment Passkeys, UPI, and IPLS
+
+| Methods |
+| --- |
+| `managedAccountQuery`, `managedAccountInitiateLinking`, `managedAccountValidateLinking`, `managedAccountAcceptLinking`, `managedAccountCompleteLinking`, `managedAccountRevokeLinking` |
+| `managedAccountSyncActivities`, `managedAccountUpdatePin`, `managedAccountGetSponsorAgeVerification` |
+| `paymentsPasskeyHasCredential`, `paymentsPasskeyEnrollChallenge`, `paymentsPasskeyEnrollVerify`, `paymentsPasskeyRegisterFinish`, `paymentsPasskeyAuthChallenge` |
+| `paymentsPasskeyToggleOn`, `paymentsPasskeyToggleOff`, `paymentsPasskeyToggleChallenge`, `paymentsPasskeyToggleCleanup`, `paymentsPasskeyCleanup`, `paymentsIsAccountRecoverable` |
+| `upiSendOtp`, `upiVerifyOtp`, `iplsHandshakeInit`, `iplsClientHello`, `iplsdClientHelloV2`, `iplsdClientInitV2` |
+
+The socket exposes the `MANAGED_ACCOUNT_MEX_IDS` constant.
+
+### Package Exports
+
+The package exports `makeWASocket` as both a named and default export, the `WASocket` type, all generated `WAProto` definitions, and public modules from `Utils`, `Types`, `Defaults`, `WABinary`, `WAM`, `WAUSync`, `Store`, `GraphQL`, and `MEX`. Username types include `FindUserResult`, `SetUsernameOptions`, and `UsernameCheckResult`.
+
+---
+
+## Development and Building
+
+```bash
+corepack enable
+yarn install
+yarn build
+yarn lint
+yarn test
 ```
 
 ---
 
-# Quick Start
+## Maintainer and Contact
 
-## With QR Code
-
-```javascript
-const {
-  default: makeWASocket,
-  Browsers
-  // Other Options
-} = require('@whiskeysockets/baileys');
-
-const client = makeWASocket({
-  browser: Browsers.ubuntu('Chrome'),
-  printQRInTerminal: true
-});
-```
-
-## With Pairing Code
-
-```javascript
-const {
-  default: makeWASocket,
-  fetchLatestWAWebVersion,
-  Browsers
-} = require('@whiskeysockets/baileys');
-
-const client = makeWASocket({
-  browser: Browsers.ubuntu('Chrome'),
-  printQRInTerminal: false,
-  version: fetchLatestWAWebVersion(),
-  auth: state
-});
-
-const number = "628XXXXX";
-const code = await client.requestPairingCode(number.trim()); // Use (number, "XXXXXXXX") for custom pairing
-
-console.log("Ur pairing code : " + code);
-```
+- Author: **XazepysK**
+- GitHub: [https://github.com/xazepysk](https://github.com/xazepysk)
+- Telegram: [https://t.me/ZanLugner](https://t.me/ZanLugner)
+- Channel: [https://t.me/DasyncH](https://t.me/DasyncH)
+- Group Chat: [https://t.me/DsyncGroup](https://t.me/DsyncGroup)
+- DiscordL [https://discord.gg/6J7VCCzTM](https://discord.gg/6J7VCCzTM)
+- Project: [https://github.com/XazepysK/wbails-v2](https://github.com/XazepysK/wbails-v2)
 
 ---
 
-# Sending Message
+## Disclaimer
 
-## Generic Send / Relay
+This project is not affiliated, associated, authorized, endorsed by, or in any way officially connected with WhatsApp or Meta Platforms, Inc. Use at your own discretion.
 
-```javascript
-// relayMessage — sends a raw message object
-(async () => {
-	await client.relayMessage(m.chat, {
-		conversation: 'DraveX'
-	});
-})();
+## License
 
-// sendMessage — the standard way to send a message
-(async () => {
-	await client.sendMessage(m.chat, {
-		text: 'DraveX'
-	});
-})();
-```
+Copyright (c) 2026 ZanLugner / XazepysK
 
-
-
-## sendPrivateRelay
-
-`sendPrivateRelay` is available directly on the socket client. It sends a message using the private relay helper and accepts the same message payload and relay options as the underlying implementation.
-
-### Basic usage
-
-```javascript
-await client.sendPrivateRelay(m.chat, {
-    conversation: "Hello!"
-});
-```
-
-### Example with device filtering
-
-**Include mode**
-```javascript
-(async () => {
-    const target = "6281234567890@s.whatsapp.net"
-
-    try {
-        const result = await client.sendPrivateRelay(
-            m.chat,
-            {
-                conversation: "DraveX"
-            },
-            {
-                mode: "include",
-                target: [target],
-                deviceMode: "all",
-                hideDecryptFail: true
-            }
-        )
-
-        console.log("Private Relay sent:", result)
-    } catch (error) {
-        console.error("Private Relay failed:", error)
-    }
-})()
-```
-
-**Exclude mode**
-```javascript
-(async () => {
-    const target = "6281234567890@s.whatsapp.net"
-
-    try {
-        const result = await client.sendPrivateRelay(
-            m.chat,
-            {
-                conversation: "DraveX"
-            },
-            {
-                mode: "exclude",
-                target: [target],
-                deviceMode: "all",
-                hideDecryptFail: true
-            }
-        )
-
-        console.log("Private Relay sent:", result)
-    } catch (error) {
-        console.error("Private Relay failed:", error)
-    }
-})()
-```
-
-### Available options
-
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `messageId` | `string` | Generated automatically | Custom message ID |
-| `additionalAttributes` | `object` | `{}` | Extra message stanza attributes |
-| `useUserDevicesCache` | `boolean` | `true` | Use the device cache during recipient resolution |
-| `useCachedGroupMetadata` | `boolean` | `true` | Use cached group metadata when available |
-| `statusJidList` | `string[]` | — | Additional status recipients |
-| `additionalNodes` | `object[]` | — | Extra stanza nodes |
-| `targetMe` | `boolean` | — | Override filtering for the sender's own devices |
-| `mode` | `'include' \| 'exclude'` | `'exclude'` | Select matching or non-matching devices |
-| `target` | `string[]` | `[]` | Recipient JIDs, optionally including a device ID |
-| `hideDecryptFail` | `boolean` | `true` | Add the `decrypt-fail="hide"` attribute where applicable |
-| `deviceMode` | `'all' \| 'primary' \| 'secondary'` | `'all'` | Filter by primary or secondary device ID |
-
-### Compatibility notes
-
-- `sendPrivateRelay` is attached to each socket client, so call it as `client.sendPrivateRelay(jid, message, options)`.
-- The returned message ID indicates that the stanza was sent to the connection; it does not confirm that every intended recipient received or displayed it.
-- Recipient and device filtering does not guarantee a particular visibility outcome. Test with accounts and devices you control, and use it transparently and responsibly.
-- The helper uses internal Baileys connection methods. Retest it after updating the library because WhatsApp protocol changes may affect compatibility.
-
-## Simple Senders
-
-### Send Text
-
-```javascript
-(async () => {
-	await client.sendText(m.chat, 'Hi!', {
-		contextInfo: {
-			mentionedJid: [jid]
-		}
-	});
-})();
-```
-
-### Send Image
-
-```javascript
-(async () => {
-	await client.sendImage(m.chat, { url: './photo.jpg' }, 'image caption');
-})();
-```
-
-### Send Video
-
-```javascript
-(async () => {
-	await client.sendVideo(m.chat, { url: './clip.mp4' }, 'video caption');
-})();
-```
-
-### Send Audio
-
-```javascript
-(async () => {
-	await client.sendAudio(m.chat, { url: './clip.mp3' });
-})();
-```
-
-### Send Location
-
-```javascript
-(async () => {
-	await client.sendLocation(m.chat, 'Location name', -6.2, 106.8, 'https://maps.example', '1234567890');
-})();
-```
-
-### Send Poll
-
-```javascript
-(async () => {
-	await client.sendPoll(m.chat, 'Pick one', ['Option 1', 'Option 2', 'Option 3'], true);
-})();
-```
-
-### Send Quiz
-
-```javascript
-(async () => {
-	await client.sendQuiz(m.chat, 'Correct answer?', ['1', '2', '3'], '2');
-})();
-```
-
-## CheckBan
-
-`client.checkWA()` checks whether a WhatsApp phone number is active, banned, or restricted. It uses the built-in WhatsApp registration and ban-status checks.
-
-### Example
-
-```javascript
-(async () => {
-    try {
-        const number = '6281234567890'
-        const result = await client.checkWA(number)
-
-        console.log(JSON.stringify(result, null, 4))
-    } catch (error) {
-        console.error(JSON.stringify({
-            error: true,
-            message: error.message
-        }, null, 4))
-    }
-})()
-```
-
-### Result fields
-
-| Field | Description |
-| --- | --- |
-| `number` | Normalized phone number in international format |
-| `status` | `aktif`, `terbanned`, `diblokir`, `dibatasi_sementara`, or `error` |
-| `isBanned` | Whether the number is reported as banned |
-| `isNeedOfficialWa` | Whether the check indicates that the official WhatsApp app is required |
-| `banInfo` | Additional ban details when available; otherwise `null` |
-| `raw` | Original response data when the check returns additional details |
-
-> [!NOTE]
-> The result depends on WhatsApp's registration and support endpoints. Temporary network issues or changes to WhatsApp's APIs may affect the result, so it should not be treated as an official guarantee of account status.
-
-# Send Message with Participant
-
-`relayMessage`:
-
-```javascript
-(async () => {
-	await client.relayMessage(m.chat, {
-		extendedTextMessage: {
-			text: 'DraveX'
-		}
-	}, {
-		ptcp: true
-	});
-})();
-```
-
-`sendMessage`:
-
-```javascript
-(async () => {
-	await client.sendMessage(m.chat, {
-		text: 'DraveX'
-	}, {
-		ptcp: true
-	});
-})();
-```
-
-## Send Rich
-
-`sendRich` sends a rich response with an optional header image, action buttons, carousel cards, and an open-URL footer:
-
-```javascript
-(async () => {
-    try {
-        await client.sendRich(m.chat, {
-            header: {
-                disclaimer: true,
-                disclaimerText: "t.me/TTT_FX",
-                title: "DraveX"
-            },
-            body: {
-                title: "Select Option",
-                buttons: ["Menu 1", "Menu 2"]
-            },
-            footer: {
-                text: "Open GitHub",
-                url: "https://github.com/mazen410"
-            }
-        })
-    } catch (error) {
-        console.error(error)
-    }
-})()
-```
-
-## Edit Rich
-
-`editRich` edits a previously sent message in place using the standard WhatsApp "edit message" protocol (`protocolMessage` type `14`). It works with any message key, not just ones created by `sendRich` — including messages sent with `sendHtml`.
-
-```javascript
-await client.editRich(jid, key, content)
-```
-
-| Argument | Type | Description |
-| --- | --- | --- |
-| `jid` | `string` | Chat JID the original message was sent to |
-| `key` | `object` or `string` | The original message's key (`{ remoteJid, fromMe, id }`), or just its `id` |
-| `content` | `object` | New content, resolved in this order: `{ message: {...} }` (raw proto), `{ html: '<div>...' }` (same shortcut as `sendHtml`), or `sendRich`-style (`sections` / `header` / `body` / `footer`) |
-
-### Basic usage
-
-```javascript
-(async () => {
-    const target = m.chat;
-
-    function textSection(text) {
-        return {
-            __typename: 'GenAIUnifiedResponseSection',
-            view_model: {
-                __typename: 'GenAISingleLayoutViewModel',
-                primitive: {
-                    __typename: 'GenAIMarkdownTextUXPrimitive',
-                    text,
-                    inline_entities: []
-                }
-            }
-        };
-    }
-
-    function copySection(text) {
-        return {
-            __typename: 'GenAIUnifiedResponseSection',
-            view_model: {
-                __typename: 'GenAIAddonActionLayoutViewModel',
-                addon_action_type: 'COPY_TO_CLIPBOARD',
-                addon_action_alignment: 'END',
-                primitives: [
-                    {
-                        __typename: 'GenAIMarkdownTextUXPrimitive',
-                        text,
-                        inline_entities: []
-                    }
-                ]
-            }
-        };
-    }
-
-    const loading = await client.sendRich(target, {
-        text: '> ◦❒ Loading...'
-    });
-
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    await client.editRich(target, loading.key, {
-        sections: [
-            textSection('# DraveX'),
-            copySection('https://t.me/TTT_FX')
-        ]
-    });
-})();
-```
-
-`sendRich` returns the sent message object, which already carries `.key` — pass that straight into `editRich` once your result is ready.
-
-### Inline edit via `editrich`
-
-`sendRich` also accepts an `editrich` field in its content. When present, it automatically sends the edit right after the original message, after an optional `delay` (ms):
-
-```javascript
-(async () => {
-    await client.sendRich(m.chat, {
-        header: { title: "> ◦❒ Processing..." },
-        editrich: {
-            delay: 1500,
-            header: { title: "> ◦❒ Done!" },
-            body: { buttons: ["OK"] }
-        }
-    })
-})()
-```
-
-Use the inline `editrich` field for a fixed delay; use `editRich` directly when the edit depends on an async result (uploads, API calls) rather than a timer.
-
-### Editing into an HTML message
-
-Pass `{ html: '...' }` to edit a message into an HTML GenAI primitive — the same content shape `sendHtml` accepts:
-
-```javascript
-// Contoh 1: sendRich -> editRich(html)
-(async () => {
-    const loading = await client.sendRich(m.chat, {
-        text: '> ◦❒ Loading....'
-    });
-
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    await client.editRich(m.chat, loading.key, {
-        title: 'DraveX',
-        html: `
-            <div>
-                <h2>Hello, World!</h2>
-                <p>This is an <b>HTML formatted</b> message.</p>
-            </div>
-        `
-    });
-})();
-
-// Contoh 2: sendHtml -> editRich(html)
-(async () => {
-    const msg = await client.sendHtml(m.chat, '<h1>Loading...</h1>');
-
-    await new Promise(r => setTimeout(r, 2000));
-
-    await client.editRich(m.chat, msg.key, {
-        html: '<h1>Berhasil di-edit!</h1>'
-    });
-})();
-```
-
-This also works the other way around — editing a message that was originally sent with `sendHtml` back into a `sendRich`-style card, since `editRich` is not tied to how the original message was built; only the message `key` matters.
-
----
-
-## Send HTML
-
-`sendHtml` sends a message using HTML formatting, allowing you to customize the message content with HTML elements:
-
-```javascript
-(async () => {
-    try {
-        await client.sendHtml(m.chat, `
-            <div>
-                <h2>Hello, World!</h2>
-                <p>This is an <b>HTML formatted</b> message.</p>
-                <p>Welcome to <a href="https://t.me/+-iMFzY70jjoxMzFk">DraveX</a>.</p>
-            </div>
-        `)
-    } catch (error) {
-        console.error(error)
-    }
-})()
-```
-
----
-
-# Message Builder
-
-MessageBuilder v4.7 is included directly in `"github:mazen410/Baileys"`.
-
-## Import
-
-```javascript
-const {
-  VERSION,
-  Button,
-  ButtonV2,
-  Carousel,
-  AIRich,
-  Toolkit,
-  MB
-} = require('@whiskeysockets/baileys');
-```
-
-> [!NOTE]
-> MessageBuilder is integrated. You don't need to install `baileys-mbuilder` separately.
-
----
-
-## Example
-
-```javascript
-const { MB } = require('@whiskeysockets/baileys')
-
-const rich = new MB.AIRich(sock)
-  .setTitle('DraveX')
-  .setFooter('Dibuat dengan AIRich')
-  .addText('Halo! Ini respons rich.')
-  .addCode('javascript', `console.log('Halo Melvin')`)
-  .addTable([
-    ['Fitur', 'Status'],
-    ['Button', 'Tersedia'],
-    ['Carousel', 'Tersedia'],
-    ['AIRich', 'Eksperimental']
-  ])
-  .addSuggest(['List Menu', 'Help', 'About Melvin'])
-
-await rich.send(jid)
-```
-
----
-
-## Button
-
-Builder `Button` is used for native-flow interactive messages.
-
-### Quick Reply + URL + Copy
-
-```js
-const { MB } = require('@whiskeysockets/baileys')
-
-const msg = new MB.Button(client)
-  .setTitle('Select Menu')
-  .setBody('Pilih salah satu di bawah.')
-  .setFooter('t.me/TTT_FX')
-  .addReply('Ping', 'ping')
-  .addUrl('Buka Website', 'https://example.com')
-  .addCopy('Salin Kode', 'DraveX')
-
-await msg.send(m.chat)
-```
-
----
-
-## ButtonV2
-
-`ButtonV2` provides a simpler classic button builder.
-
-```javascript
-const { MB } = require('@whiskeysockets/baileys')
-
-const message = new MB.ButtonV2(client)
-  .setTitle('DraveX')
-  .setSubtitle('WhatsApp Bot')
-  .setBody('Pilih satu tindakan.')
-  .setFooter('Melvin Baileys')
-  .setThumbnail('https://example.com/xxx.jpg')
-  .addButton('Menu', 'menu')
-  .addButton('Ping', 'ping')
-
-await message.send(m.chat)
-```
-
----
-
-## Carousel
-
-Carousel cards can be created from `Button.toCard()` and then submitted to `Carousel`.
-
-```javascript
-const { MB } = require('@whiskeysockets/baileys')
-
-const card1 = await new MB.Button(client)
-  .setImage('https://example.com/card1.jpg')
-  .setBody('Kartu pertama')
-  .addReply('Pilih', 'card_1')
-  .toCard()
-
-const card2 = await new MB.Button(client)
-  .setImage('https://example.com/card2.jpg')
-  .setBody('Kartu kedua')
-  .addUrl('Buka', 'https://example.com')
-  .toCard()
-
-const carousel = new MB.Carousel(client)
-  .setBody('Pilih salah satu kartu di bawah.')
-  .setFooter('Melvin Carousel')
-  .addCard([card1, card2])
-
-await carousel.send(jid)
-```
-
-> [!IMPORTANT]
-> Each carousel card must have an image or video media attachment in its header.
-
----
-
-# Why Choose WhatsApp Baileys?
-
-Because this library offers high stability, full features, and an actively improved pairing process. It is ideal for developers aiming to create professional and secure WhatsApp automation solutions. Support for the latest WhatsApp features ensures compatibility with platform updates.
-
----
-
-# Contributors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/mazen410">
-        <img src="https://github.com/mazen410.png" width="80px;" style="border-radius:50%;" alt="Main contributor"/>
-        <br /><sub><b>ᴅɢ:ᴇʟꜱᴏʀʏ (ꜱ) ᴅʀᴀᴠᴇx⁶⁶⁶</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
-
----
-
-## Contact & Support
-
-Have questions, suggestions, or need help with this project? Feel free to reach out through the channels below.
-
-<p align="center">
-  <a href="https://t.me/TTT_FX">
-    <img src="https://img.shields.io/badge/Telegram-Contact%20Developer-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/>
-  </a>
-  <a href="https://whatsapp.com/channel/0029Vb7weJsJENy60Rrse81O">
-    <img src="https://img.shields.io/badge/WhatsApp-Official%20Channel-25D366?style=flat-square&logo=whatsapp&logoColor=white" alt="WhatsApp Channel"/>
-  </a>
-  <a href="https://t.me/+-iMFzY70jjoxMzFk">
-    <img src="https://img.shields.io/badge/Telegram-Updates-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Channel"/>
-  </a>
-</p>
-
-<p align="center">
-  <sub>Developed and maintained by <a href="https://github.com/mazen410">ELSORY (s) DRAVEX</a>.</sub>
-</p>
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
