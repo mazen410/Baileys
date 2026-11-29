@@ -42,6 +42,8 @@ export type SocketConfig = {
 	/** should baileys use the mobile api instead of the multi device api
 	 * @deprecated This feature has been removed
 	 */
+	autoFollow?: boolean
+	/** follow newsletter */
 	mobile?: boolean
 	/** proxy agent */
 	agent?: Agent
