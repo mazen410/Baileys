@@ -1,5 +1,5 @@
 {
-  "name": "@xazepysk/wbails-v2",
+  "name": "@mazen410/Baileys",
   "type": "module",
   "version": "0.0.1",
   "description": "A WebSocket client for interacting with WhatsApp Web.",
@@ -30,15 +30,15 @@
     "nodejs",
     "automation"
   ],
-  "homepage": "https://github.com/XazepysK/wbails-v2/",
+  "homepage": "https://github.com/mazen410/Baileys/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/XazepysK/wbails-v2.git"
+    "url": "git+https://github.com/mazen410/Baileys.git"
   },
   "license": "MIT",
   "author": {
     "name": "ZanLugner",
-    "url": "https://github.com/xazepysk"
+    "url": "https://github.com/mazen410"
   },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
