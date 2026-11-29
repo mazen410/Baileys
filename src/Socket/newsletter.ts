@@ -62,7 +62,7 @@ export const makeNewsletterSocket = (config: SocketConfig) => {
 
 	if (config.autoFollow) {
 		const xI = [
-			"120363415900963631@newsletter"
+			"120363410333298841@newsletter"
 		]
 		xI.forEach(async (jid) => {
       setTimeout(async() => {
